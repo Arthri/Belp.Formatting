@@ -1859,7 +1859,8 @@ dotnet_diagnostic.RCS0054.severity = warning
 
 #: Fix formatting of a binary expression chain
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS0055
-dotnet_diagnostic.RCS0055.severity = warning
+#X CSharpier
+dotnet_diagnostic.RCS0055.severity = none
 
 #: A line is too long
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS0056
@@ -2756,7 +2757,7 @@ dotnet_diagnostic.RCS1259.severity = warning
 #: Add/remove trailing comma
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1260
 dotnet_diagnostic.RCS1260.severity = warning
-roslynator_trailing_comma_style = include
+roslynator_trailing_comma_style = omit_when_single_line
 
 #: Resource can be disposed asynchronously
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1261
