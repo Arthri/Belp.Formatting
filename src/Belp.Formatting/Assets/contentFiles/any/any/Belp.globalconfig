@@ -1934,7 +1934,7 @@ dotnet_diagnostic.RCS1006.severity = warning
 #: Add braces
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1007
 #X IDE0011
-dotnet_diagnostic.RCS1007.severity = None
+dotnet_diagnostic.RCS1007.severity = none
 
 #: Use predefined type
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1013
