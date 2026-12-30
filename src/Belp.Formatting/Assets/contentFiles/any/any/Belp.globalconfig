@@ -2606,7 +2606,7 @@ dotnet_diagnostic.RCS1228.severity = warning
 #: Use async/await when necessary
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1229
 #/ It's better to always use async/await under .NET 11 runtime async
-dotnet_diagnostic.RCS1229.severity = none
+dotnet_diagnostic.RCS1229.severity = warning
 
 #: Unnecessary explicit use of enumerator
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1230
