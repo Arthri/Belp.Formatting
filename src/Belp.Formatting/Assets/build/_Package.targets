@@ -5,6 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EditorConfigFiles Condition="@(PackageReference->AnyHaveMetadataValue('Identity', 'NUnit'))" Include="$(MSBuildThisFileDirectory)../contentFiles/any/any/Belp.NUnit.globalconfig" />
   </ItemGroup>
 
   <Target Name="_SuppressMissingDocumentationWarnings">
