@@ -1,0 +1,16 @@
+is_global = true
+global_level = -49
+
+
+
+
+
+#§ Overrides
+
+#/ Asynchronous test cases should not be forced to end with async
+dotnet_naming_rule.async_naming_rule.severity = none
+
+#: Mark members as static
+#> https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/
+#- Test cases commonly don't need instance data, but still need to be instance methods.
+dotnet_diagnostic.CA1822.severity = none

@@ -1859,11 +1859,12 @@ dotnet_diagnostic.RCS0054.severity = warning
 
 #: Fix formatting of a binary expression chain
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS0055
-dotnet_diagnostic.RCS0055.severity = warning
+#X CSharpier
+dotnet_diagnostic.RCS0055.severity = none
 
 #: A line is too long
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS0056
-#? Subjective
+#X CSharpier
 dotnet_diagnostic.RCS0056.severity = none
 roslynator_max_line_length = 160
 roslynator_tab_length = 4
@@ -1891,6 +1892,18 @@ roslynator_blank_line_after_file_scoped_namespace_declaration = true
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS0061/
 dotnet_diagnostic.RCS0061.severity = warning
 roslynator_blank_line_between_switch_sections = omit_after_block
+
+#: Put expression body on its own line
+#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS0062/
+#? Subjective
+dotnet_diagnostic.RCS0062.severity = none
+roslynator_arrow_token_new_line = after
+
+#: Remove unnecessary blank line
+#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS0063
+#X SA1505 and SA1508
+dotnet_diagnostic.RCS0063.severity = none
+roslynator_blank_line_between_closing_brace_and_switch_section = false
 
 #: Add braces (when expression spans over multiple lines)
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1001
@@ -1922,26 +1935,6 @@ dotnet_diagnostic.RCS1006.severity = warning
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1007
 #X IDE0011
 dotnet_diagnostic.RCS1007.severity = none
-
-#: Use explicit type instead of 'var' (when the type is not obvious)
-#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1008
-#X IDE0007
-dotnet_diagnostic.RCS1008.severity = none
-
-#: Use explicit type instead of 'var' (foreach variable)
-#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1009
-#X IDE0007
-dotnet_diagnostic.RCS1009.severity = none
-
-#: Use 'var' instead of explicit type (when the type is obvious)
-#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1010
-#X IDE0007
-dotnet_diagnostic.RCS1010.severity = none
-
-#: Use explicit type instead of 'var' (when the type is obvious)
-#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1012
-#X IDE0007
-dotnet_diagnostic.RCS1012.severity = none
 
 #: Use predefined type
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1013
@@ -2001,11 +1994,6 @@ dotnet_diagnostic.RCS1033.severity = warning
 #: Remove redundant 'sealed' modifier
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1034
 dotnet_diagnostic.RCS1034.severity = warning
-
-#: Remove unnecessary blank line
-#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1036
-#X SA1505 and SA1508
-dotnet_diagnostic.RCS1036.severity = none
 
 #: Remove trailing white-space
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1037
@@ -2319,6 +2307,7 @@ dotnet_diagnostic.RCS1145.severity = warning
 #/ False-positives are reported when involving multiple conditions such as
 #  s != null && s.StartsWith("z") && s.EndsWith("k") && s.Length == 12
 dotnet_diagnostic.RCS1146.severity = warning
+roslynator_null_conditional_operator.avoid_negative_boolean_comparison = false
 
 #: Remove redundant cast
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1151
@@ -2409,21 +2398,12 @@ dotnet_diagnostic.RCS1173.severity = warning
 
 #: Remove redundant async/await
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1174
-dotnet_diagnostic.RCS1174.severity = warning
+#/ Async/await is always better under runtime async
+dotnet_diagnostic.RCS1174.severity = none
 
 #: Unused 'this' parameter
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1175
 dotnet_diagnostic.RCS1175.severity = warning
-
-#: Use 'var' instead of explicit type (when the type is not obvious)
-#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1176
-#X IDE0007
-dotnet_diagnostic.RCS1176.severity = none
-
-#: Use 'var' instead of explicit type (in foreach)
-#> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1177
-#X IDE0007
-dotnet_diagnostic.RCS1177.severity = none
 
 #: Unnecessary assignment
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1179
@@ -2625,8 +2605,8 @@ dotnet_diagnostic.RCS1228.severity = warning
 
 #: Use async/await when necessary
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1229
-#/ Situational
-dotnet_diagnostic.RCS1229.severity = none
+#/ It's better to always use async/await under .NET 11 runtime async
+dotnet_diagnostic.RCS1229.severity = warning
 
 #: Unnecessary explicit use of enumerator
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1230
@@ -2756,7 +2736,7 @@ dotnet_diagnostic.RCS1259.severity = warning
 #: Add/remove trailing comma
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1260
 dotnet_diagnostic.RCS1260.severity = warning
-roslynator_trailing_comma_style = include
+roslynator_trailing_comma_style = omit_when_single_line
 
 #: Resource can be disposed asynchronously
 #> https://josefpihrt.github.io/docs/roslynator/analyzers/RCS1261
